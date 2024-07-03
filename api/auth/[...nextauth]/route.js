@@ -37,9 +37,7 @@ const authOptions = {
     maxAge: 30 * 24 * 60 * 60,
     secret: process.env.NEXTAUTH_SECRET,
   },
-  pages: {
-
-  },
+  pages: {},
   callbacks: {
     async jwt({ token, user, trigger, session }) {
       if (trigger === "update") {

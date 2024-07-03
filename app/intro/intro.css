@@ -1,0 +1,26 @@
+.bubble {
+  width: 500px;
+  height: 500px;
+  position: fixed;
+  background-color: #2f57e8;
+  background: linear-gradient(#2f6ff8, #90c0ff, #ffffff);
+  border-radius: 80%;
+  opacity: 60%;
+  z-index: -1;
+}
+
+blockquote {
+  padding: 20px;
+  box-shadow:
+    inset 0 -3em 3em rgba(0, 0, 0, 0.1),
+    0 0 0 2px rgb(255, 255, 255),
+    0.3em 0.3em 1em rgba(0, 0, 0, 0.3);
+}
+
+@font-face {
+  font-family: "quoteFont";
+  src: url("../../fonts/QuoteFont.ttf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
