@@ -1,6 +1,6 @@
 "use server";
-import DBconnect from "../../../libs/mongodb";
-import User from "../../../models/user";
+import DBconnect from "../../../../libs/mongodb";
+import User from "../../../../models/user";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
@@ -20,6 +20,7 @@ const authOptions = {
           }
           const passwordsMatch = await bcrypt.compare(password, user.password);
           if (!passwordsMatch) {
+            console.log("Passwords do not match");
             return null;
           }
           const newUserObject = {
