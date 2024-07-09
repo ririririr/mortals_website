@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import React from "react";
 import "./intro.css";
+import  "bootstrap/dist/css/bootstrap.min.css"
 
 const Intro = () => {
   return (
