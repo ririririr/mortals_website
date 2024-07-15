@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import styles from './Navbar.module.css'; // CSS Module for styling
-import Button from 'react-bootstrap/Button';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 

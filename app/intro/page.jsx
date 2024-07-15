@@ -1,9 +1,8 @@
+/* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
-import Carousel from 'react-bootstrap/Carousel';
 import './intro.css';
-import Button from 'react-bootstrap/Button';
 import Navbar from '../navbar/page';
 
 const Homepage = () => {
