@@ -11,18 +11,28 @@ const userSchema = new Schema({
   text: {
     type: String,
     required: true,
-    unique: true,
+    unique: false,
   },
   author: {
     type: String,
     required: true,
     unique: false,
   },
-  date: {
+  subdate: {
     type: Date,
     required: true,
     unique: false,
   },
+  stat: {
+    type: String,
+    required: true,
+    unique: false,
+  },
+  ddate:{
+    type: Date,
+    required: false,
+    unique: false,
+  }
 });
 
 const Article =
