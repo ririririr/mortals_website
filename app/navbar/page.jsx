@@ -1,0 +1,44 @@
+"use client";
+import { useState } from 'react';
+import Image from 'next/image';
+import styles from './Navbar.module.css'; // CSS Module for styling
+import Button from 'react-bootstrap/Button';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+
+const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+
+  return (
+    <header className={styles.header}>
+      <div className={styles.logo}>
+        <Image src="/basislogo.png" alt="BG Logo" width={40} height={40} />
+        <span>The<br />Mortals</span>
+      </div>
+      <span className={styles.menuIcon} onClick={toggleMenu}>☰</span>
+      <nav id = "nav" className={`${styles.nav} ${menuOpen ? styles.show : ''}`}>
+        <ul>
+          <li><a href="#" id={styles.home}>Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Humanities</a></li>
+          <li><a href="#">Social Science</a></li>
+          <li><a href="#">Science</a></li>
+          <li><a href="#">Art</a></li>
+          <div className={styles.separator}></div>
+          <form className="d-flex" role="search">
+            <input className="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+            <button type="submit" className="btn btn-primary">
+              <i className="bi bi-search"></i>
+            </button>
+          </form>
+        </ul>
+      </nav>
+    </header>
+  );
+};
+
+export default Navbar;
