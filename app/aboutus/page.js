@@ -1,6 +1,6 @@
-import Navbar from './Navbar';
-import Image from 'next/image';
-import styles from './page.module.css';
+import Navbar from "./Navbar";
+import Image from "next/image";
+import styles from "./page.module.css";
 
 export default function MortalsPage() {
   return (
@@ -10,21 +10,50 @@ export default function MortalsPage() {
         <div className={styles.clubText}>
           <h1>Mortals Club</h1>
           <ul className={styles.clubDetails}>
-            <li><span>Club founder's name:</span> Jobs in the foundation for website</li>
-            <li><span>Club's teacher:</span> Jobs in the foundation for website</li>
-            <li><span>Club member:</span> Jobs in the foundation for website</li>
-            <li><span>Club member:</span> Jobs in the foundation for website</li>
-            <li><span>Club member:</span> Jobs in the foundation for website</li>
-            <li><span>Club member:</span> Jobs in the foundation for website</li>
-            <li><span>Club member:</span> Jobs in the foundation for website</li>
-            <li><span>Club member:</span> Jobs in the foundation for website</li>
-            <li><span>Club member:</span> Jobs in the foundation for website</li>
-            <li><span>Club member:</span> Jobs in the foundation for website</li>
-            <li><span>Club member:</span> Jobs in the foundation for website</li>
+            <li>
+              <span>Club founder's name:</span> Jobs in the foundation for
+              website
+            </li>
+            <li>
+              <span>Club's teacher:</span> Jobs in the foundation for website
+            </li>
+            <li>
+              <span>Club member:</span> Jobs in the foundation for website
+            </li>
+            <li>
+              <span>Club member:</span> Jobs in the foundation for website
+            </li>
+            <li>
+              <span>Club member:</span> Jobs in the foundation for website
+            </li>
+            <li>
+              <span>Club member:</span> Jobs in the foundation for website
+            </li>
+            <li>
+              <span>Club member:</span> Jobs in the foundation for website
+            </li>
+            <li>
+              <span>Club member:</span> Jobs in the foundation for website
+            </li>
+            <li>
+              <span>Club member:</span> Jobs in the foundation for website
+            </li>
+            <li>
+              <span>Club member:</span> Jobs in the foundation for website
+            </li>
+            <li>
+              <span>Club member:</span> Jobs in the foundation for website
+            </li>
           </ul>
         </div>
         <div className={styles.clubImage}>
-          <Image src="/placeholder.png" alt="Club Image" width={500} height={500} className={styles.image} />
+          <Image
+            src="/placeholder.png"
+            alt="Club Image"
+            width={500}
+            height={500}
+            className={styles.image}
+          />
         </div>
       </div>
     </div>

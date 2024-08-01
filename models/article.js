@@ -28,11 +28,11 @@ const userSchema = new Schema({
     required: true,
     unique: false,
   },
-  ddate:{
+  ddate: {
     type: Date,
     required: false,
     unique: false,
-  }
+  },
 });
 
 const Article =
