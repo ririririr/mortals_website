@@ -1,4 +1,4 @@
-import Navbar from "./Navbar";
+import Navbar from "../navbar/page";
 import Image from "next/image";
 import styles from "./page.module.css";
 
@@ -11,11 +11,12 @@ export default function MortalsPage() {
           <h1>Mortals Club</h1>
           <ul className={styles.clubDetails}>
             <li>
-              <span>Club founder's name:</span> Jobs in the foundation for
+              <span>Club founder&apos;s name:</span> Jobs in the foundation for
               website
             </li>
             <li>
-              <span>Club's teacher:</span> Jobs in the foundation for website
+              <span>Club&apos;s teacher:</span> Jobs in the foundation for
+              website
             </li>
             <li>
               <span>Club member:</span> Jobs in the foundation for website

@@ -104,9 +104,9 @@ const Homepage = () => {
               cosmos. As mortals, our flesh may not endure through time’s
               inevitability. Still, our arts, our cultures, and our thoughts may
               cross generations, as our magazine The Mortals seeks to broaden
-              students' perspectives, aiming to impart knowledge, creativity,
-              and the essence of humanity beyond the years spent on campus,
-              beyond the “shelf life” of our mortal souls, celebrating
+              students&apos; perspectives, aiming to impart knowledge,
+              creativity, and the essence of humanity beyond the years spent on
+              campus, beyond the “shelf life” of our mortal souls, celebrating
               individuality with connections to societies. We welcome anyone and
               everyone, beyond objectification and beyond doubt, towards
               humility and humanity.

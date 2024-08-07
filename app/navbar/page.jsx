@@ -29,12 +29,12 @@ const Navbar = () => {
       <nav id="nav" className={`${styles.nav} ${menuOpen ? styles.show : ""}`}>
         <ul>
           <li>
-            <a href="#" id={styles.home}>
+            <a href="/" id={styles.home}>
               Home
             </a>
           </li>
           <li>
-            <a href="#">About Us</a>
+            <a href="/aboutus">About Us</a>
           </li>
           <li>
             <a href="#">Humanities</a>
