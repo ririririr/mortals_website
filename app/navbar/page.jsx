@@ -37,13 +37,13 @@ const Navbar = () => {
             <a href="/aboutus">About Us</a>
           </li>
           <li>
-            <a href="#">Humanities</a>
+            <a href="/humanities">Humanities</a>
           </li>
           <li>
-            <a href="#">Social Science</a>
+            <a href="/socialScience">Social Science</a>
           </li>
           <li>
-            <a href="#">Science</a>
+            <a href="/science">Science</a>
           </li>
           <li>
             <a href="#">Art</a>
