@@ -1,25 +1,31 @@
 import { NextResponse } from "next/server";
 import DBconnect from "../../libs/mongodb";
 import Article from "../../models/article";
+
 export async function GET(req) {
   await DBconnect();
   const reqstats = req.nextUrl.searchParams.get("reqstats");
-  if (reqstats == "all") {
-    return NextResponse.json({ results: Article.find() }, { status: "200" });
-  } else if (reqstats == "pending") {
-    return NextResponse.json(
-      { results: Article.find({ stat: "pending" }) },
-      { status: "200" },
-    );
-  } else if (reqstats == "accepted") {
-    return NextResponse.json(
-      { results: Article.find({ stat: "accepted" }) },
-      { status: "200" },
-    );
-  } else if (reqstats == "rejected") {
-    return NextResponse.json(
-      { results: Article.find({ stat: "rejected" }) },
-      { status: "200" },
-    );
+  let results;
+
+  switch (reqstats) {
+    case "all":
+      results = await Article.find();
+      break;
+    case "pending":
+      results = await Article.find({ stat: "pending" });
+      break;
+    case "accepted":
+      results = await Article.find({ stat: "accepted" });
+      break;
+    case "rejected":
+      results = await Article.find({ stat: "rejected" });
+      break;
+    default:
+      return NextResponse.json(
+        { error: "Invalid request status" },
+        { status: 400 },
+      );
   }
+
+  return NextResponse.json({ results }, { status: 200 });
 }
