@@ -105,13 +105,15 @@ const Upload = () => {
             setSummary(e.target.value);
           }}
         />
-        <input
-          type="text"
-          placeholder="Category"
+        <select
           onChange={(e) => {
             setCategory(e.target.value);
           }}
-        />
+        >
+          <option value="science">Science</option>
+          <option value="socialScience">Social Science</option>
+          <option value="humanities">Humanities</option>
+        </select>
         <label for="img">Image:</label>
         <input
           type="file"

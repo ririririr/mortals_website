@@ -1,8 +1,29 @@
+/* eslint-disable @next/next/no-img-element */
+"use client";
 import React from "react";
 import Navbar from "../navbar/page";
 import styles from "./page.module.css";
+import { useEffect, useState } from "react";
+import axios from "axios";
 
 const Science = () => {
+  const [articles, setArticles] = useState([]);
+
+  useEffect(() => {
+    async function fetchArticles() {
+      try {
+        const response = await axios.get("/api/fetchArticles?category=science");
+        setArticles(response.data.articles);
+      } catch (error) {
+        if (error.response && error.response.status === 404) {
+          console.log("No articles found", error);
+        } else {
+          console.error("Error fetching articles", error);
+        }
+      }
+    }
+    fetchArticles();
+  }, []);
   return (
     <div className={styles.page}>
       <Navbar />
