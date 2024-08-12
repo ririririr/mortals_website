@@ -1,20 +1,93 @@
+/* eslint-disable @next/next/no-img-element */
 // app/search/page.js
+"use client";
 import React from "react";
-import Navbar from "./Navbar";
+import Navbar from "../navbar/page";
 import styles from "./page.module.css";
+import { useState, useEffect } from "react";
+import axios from "axios";
+import { useSearchParams } from "next/navigation";
+import { useRef } from "react";
+import search from "@/functions/search";
 
 const SearchPage = () => {
+  const [articles, setArticles] = useState([]);
+  const [searchResults, setSearchResults] = useState([]);
+  const [searchInput, setSearchInput] = useState("");
+  const [isFetchComplete, setIsFetchComplete] = useState(false);
+  const formRef = useRef();
+  const searchParams = useSearchParams();
+  const pattern = searchParams.get("pattern");
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get("/api/fetchdata?reqstats=all");
+        if (!response.data.results || response.data.results.length === 0) {
+          console.log("No articles found");
+          setArticles([]);
+        } else {
+          setArticles(response.data.results);
+        }
+      } catch (error) {
+        if (error.response && error.response.status === 404) {
+          console.log("No articles found", error);
+        } else {
+          console.error("Error fetching data", error);
+        }
+        setArticles([]);
+      } finally {
+        setIsFetchComplete(true);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const handleSearch = () => {
+    searchAction(searchInput);
+  };
+
+  useEffect(() => {
+    if (isFetchComplete && pattern) {
+      setSearchInput(pattern);
+      if (searchInput === pattern) {
+        console.log(searchInput);
+        formRef.current.dispatchEvent(
+          new Event("submit", { cancelable: true, bubbles: true }),
+        );
+      }
+    }
+  }, [isFetchComplete, pattern, searchInput]);
+
+  const searchAction = (pattern) => {
+    const results = search(articles, pattern);
+    setSearchResults(results);
+    console.log(results);
+  };
+
   return (
     <div className={styles.page}>
       <Navbar /> {/* Navbar Component */}
-      <div className={styles.searchBar}>
+      <form
+        ref={formRef}
+        className={styles.searchBar}
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSearch(searchInput);
+        }}
+      >
         <input
           type="text"
           placeholder="Search..."
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
           className={styles.searchInput}
         />
-        <button className={styles.searchButton}>🔍</button>
-      </div>
+        <button className={styles.searchButton} type="submit">
+          🔍
+        </button>
+      </form>
       <div className={styles.results}>
         <div className={styles.result}>
           <img src="/basislogo.png" alt="News" className={styles.resultImage} />
@@ -36,7 +109,7 @@ const SearchPage = () => {
           />
           <div className={styles.resultContent}>
             <p className={styles.date}>4 days ago</p>
-            <h3>Three things we learned from Arsenal's America tour</h3>
+            <h3>Three things we learned from Arsenal&apos;s America tour</h3>
             <p>
               Arsenal have Manchester City in their sights in the new Premier
               League season, says chief football news reporter Simon Stone.

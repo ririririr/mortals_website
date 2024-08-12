@@ -13,6 +13,12 @@ const Navbar = () => {
     setMenuOpen(!menuOpen);
   };
 
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const searchInput = e.target[0].value;
+    window.location.href = `/search?pattern=${encodeURIComponent(searchInput)}`;
+  };
+
   return (
     <header className={styles.header}>
       <Link href="/" className={`${styles.logo} no-underline`}>
@@ -49,7 +55,7 @@ const Navbar = () => {
             <a href="#">Art</a>
           </li>
           <div className={styles.separator}></div>
-          <form className="d-flex" role="search">
+          <form className="d-flex" role="search" onSubmit={handleSearch}>
             <input
               className="form-control me-2"
               type="search"

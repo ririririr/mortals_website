@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import DBconnect from "../../libs/mongodb";
-import Article from "../../models/article";
+import DBconnect from "@/libs/mongodb";
+import Article from "@/models/article";
 
 export async function GET(req) {
   await DBconnect();
@@ -25,6 +25,10 @@ export async function GET(req) {
         { error: "Invalid request status" },
         { status: 400 },
       );
+  }
+
+  if (!results || results.length === 0) {
+    return NextResponse.json({ message: "No articles found" }, { status: 404 });
   }
 
   return NextResponse.json({ results }, { status: 200 });
