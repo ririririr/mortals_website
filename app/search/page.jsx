@@ -9,6 +9,7 @@ import axios from "axios";
 import { useSearchParams } from "next/navigation";
 import { useRef } from "react";
 import search from "@/functions/search";
+import Footer from "../footer/page";
 
 const SearchPage = () => {
   const [articles, setArticles] = useState([]);
@@ -135,6 +136,7 @@ const SearchPage = () => {
         </div>
         {/* Additional results can be added here */}
       </div>
+      <Footer/>
     </div>
   );
 };

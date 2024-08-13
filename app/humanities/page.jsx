@@ -5,6 +5,7 @@ import axios from "axios";
 import Navbar from "../navbar/page";
 import styles from "./page.module.css";
 import { useState, useEffect } from "react";
+import Footer from "../footer/page";
 
 const Humanities = () => {
   const [articles, setArticles] = useState([]);
@@ -158,6 +159,7 @@ const Humanities = () => {
           </div>
         </div>
       </div>
+      <Footer/>
     </div>
   );
 };

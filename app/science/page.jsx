@@ -5,6 +5,7 @@ import Navbar from "../navbar/page";
 import styles from "./page.module.css";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import Footer from "../footer/page";
 
 const Science = () => {
   const [articles, setArticles] = useState([]);
@@ -31,19 +32,19 @@ const Science = () => {
         <h1 className={styles.category}>Science</h1>
         <div className={styles.separator}></div>
         <div className={styles.grid}>
-          <div className={styles.gridItem}>
+          <a className={styles.gridItem} href = {"../articles/66b4eabf16a673dc32e930c9"} style = {{display:"block", textDecoration:"none"}}>
             <img
               src="/mmexport1722249005821.jpg"
               alt="Russia’s bloody summer offensive is hurting Ukraine"
             />
             <p className={styles.caption}>Pushing hard</p>
             <p className={styles.title}>
-              Russia’s bloody summer offensive is hurting Ukraine
+              Russia's bloody summer offensive is hurting Ukraine
             </p>
             <p className={styles.subtitle}>
               Kremlin troops are making gains in the Donbas region
             </p>
-          </div>
+          </a>
           <div className={styles.gridItem}>
             <img
               src="/mmexport1722249005821.jpg"
@@ -155,6 +156,7 @@ const Science = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

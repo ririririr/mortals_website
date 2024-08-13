@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { Document, Page as PDFPage, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
+import Navbar from "../../navbar/page";
+import Footer from "../../footer/page";
 
 // 设置 PDF.js 的 workerSrc
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -48,6 +50,7 @@ const Page = ({ params: { id } }) => {
       <div>{error}</div>
     ) : (
       <div>
+        <Navbar />
         <h1>{article.title}</h1>
         <h2>{article.subTitle}</h2>
         <p>{article.summary}</p>
@@ -71,6 +74,7 @@ const Page = ({ params: { id } }) => {
             Page {pageNumber} of {numPages}
           </p>
         </div>
+        <Footer />
       </div>
     )
   ) : (

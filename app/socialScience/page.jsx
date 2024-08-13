@@ -4,6 +4,7 @@ import React from "react";
 import Navbar from "../navbar/page";
 import styles from "./page.module.css";
 import { useState, useEffect } from "react";
+import Footer from "../footer/page";
 
 const SocialScience = () => {
   const [articles, setArticles] = useState([]);
@@ -157,6 +158,7 @@ const SocialScience = () => {
           </div>
         </div>
       </div>
+      <Footer/>
     </div>
   );
 };
