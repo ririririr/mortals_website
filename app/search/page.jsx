@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-// app/search/page.js
 "use client";
 import React from "react";
 import Navbar from "../navbar/page";
@@ -10,6 +9,7 @@ import { useSearchParams } from "next/navigation";
 import { useRef } from "react";
 import search from "@/functions/search";
 import Footer from "../footer/page";
+import Link from "next/link";
 
 const SearchPage = () => {
   const [articles, setArticles] = useState([]);
@@ -67,6 +67,47 @@ const SearchPage = () => {
     console.log(results);
   };
 
+  const timeAgo = (uploadTime) => {
+    const now = new Date();
+    let uploadDate = new Date(uploadTime);
+
+    // Convert uploadDate to UTC
+    const offset = 8; // Beijing time offset
+    uploadDate = new Date(uploadDate.getTime() - offset * 60 * 60 * 1000);
+
+    // Ensure uploadDate is not in the future
+    if (uploadDate > now) {
+      uploadDate = now;
+    }
+
+    const diffMs = now - uploadDate;
+    const diffYears = Math.floor(diffMs / (1000 * 60 * 60 * 24 * 365));
+    const diffDays = Math.floor(
+      (diffMs % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24),
+    );
+    const diffHours = Math.floor(
+      (diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+    );
+    const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+
+    let result = "";
+    if (diffYears > 0) {
+      result += `${diffYears} years `;
+    }
+    if (diffDays > 0) {
+      result += `${diffDays} days `;
+    }
+    if (diffHours > 0) {
+      result += `${diffHours} hours `;
+    }
+    if (diffMinutes > 0 || result === "") {
+      // Show minutes if it's the only unit
+      result += `${diffMinutes} minutes `;
+    }
+
+    return result.trim() + " ago";
+  };
+
   return (
     <div className={styles.page}>
       <Navbar /> {/* Navbar Component */}
@@ -90,51 +131,25 @@ const SearchPage = () => {
         </button>
       </form>
       <div className={styles.results}>
-        <div className={styles.result}>
-          <img src="/basislogo.png" alt="News" className={styles.resultImage} />
-          <div className={styles.resultContent}>
-            <p className={styles.date}>26 Jul 2024</p>
-            <h3>Venezuela election: Five things you need to know</h3>
-            <p>
-              Venezuelans vote in a presidential election which could see the
-              country change course after 25 years.
-            </p>
-            <p className={styles.category}>Latin America</p>
-          </div>
-        </div>
-        <div className={styles.result}>
-          <img
-            src="/basislogo.png"
-            alt="Sports"
-            className={styles.resultImage}
-          />
-          <div className={styles.resultContent}>
-            <p className={styles.date}>4 days ago</p>
-            <h3>Three things we learned from Arsenal&apos;s America tour</h3>
-            <p>
-              Arsenal have Manchester City in their sights in the new Premier
-              League season, says chief football news reporter Simon Stone.
-            </p>
-            <p className={styles.category}>Arsenal</p>
-          </div>
-        </div>
-        <div className={styles.result}>
-          <img
-            src="/basislogo.png"
-            alt="Travel"
-            className={styles.resultImage}
-          />
-          <div className={styles.resultContent}>
-            <p className={styles.date}>4 hrs ago</p>
-            <h3>Free things you can do in Wiltshire this summer</h3>
-            <p>
-              Six weeks is a long time to keep the family entertained, so here
-              is a list of some free activities.
-            </p>
-            <p className={styles.category}>Travel</p>
-          </div>
-        </div>
-        {/* Additional results can be added here */}
+        {searchResults.map((result, index) => (
+          <Link
+            href={`/articles/${result.item._id}`}
+            key={index}
+            className={`${styles.result} no-underline`}
+          >
+            <img
+              src={result.item.imgPath}
+              alt="News"
+              className={styles.resultImage}
+            />
+            <div className={styles.resultContent}>
+              <p className={styles.date}>{timeAgo(result.item.uploadTime)}</p>
+              <h3>{result.item.title}</h3>
+              <p>{result.item.description}</p>
+              <p className={styles.category}>{result.item.category}</p>
+            </div>
+          </Link>
+        ))}
       </div>
       <Footer />
     </div>
