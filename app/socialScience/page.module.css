@@ -19,34 +19,32 @@
 }
 
 .grid {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   margin-top: 20px;
 }
 
 .gridItem {
-  flex: 1;
-}
-
-.gridItem img {
-  width: 100%;
-  height: auto;
+  flex-direction: column;
+  display: flex;
 }
 
 .caption {
-  font-size: 1.2em;
+  font-size: 1.5em;
   color: red;
   margin-bottom: 5px;
 }
 
 .title {
-  font-size: 1.5em;
+  font-size: 1.8em;
   font-weight: bold;
   margin-bottom: 5px;
+  color: black;
 }
 
 .subtitle {
-  font-size: 1em;
+  font-size: 1.2em;
   color: gray;
 }
 

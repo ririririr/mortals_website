@@ -8,7 +8,7 @@ const Upload = () => {
   const [title, setTitle] = useState("");
   const [subTitle, setSubTitle] = useState("");
   const [summary, setSummary] = useState("");
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState("science");
   const [img, setImg] = useState(null);
 
   const handleSubmit = async (e) => {
@@ -106,6 +106,7 @@ const Upload = () => {
           }}
         />
         <select
+          value={category}
           onChange={(e) => {
             setCategory(e.target.value);
           }}

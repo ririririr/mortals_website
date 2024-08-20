@@ -37,8 +37,8 @@ export async function POST(request) {
       summary: data.summary,
       category: data.category,
       stat: "pending",
-      pdfPath: filePath,
-      imgPath: imagePath,
+      pdfPath: path.join("/articles", data.file.name),
+      imgPath: path.join("/images", data.img.name),
     });
     return NextResponse.json(
       { message: "Article Uploaded", article },

@@ -6,6 +6,7 @@ import Navbar from "../navbar/page";
 import styles from "./page.module.css";
 import { useState, useEffect } from "react";
 import Footer from "../footer/page";
+import Link from "next/link";
 
 const Humanities = () => {
   const [articles, setArticles] = useState([]);
@@ -32,132 +33,40 @@ const Humanities = () => {
     <div className={styles.page}>
       <Navbar />
       <div className={styles.container}>
-        <h1 className={styles.category}>humanities</h1>
+        <h1 className={styles.category}>Humanities</h1>
         <div className={styles.separator}></div>
-        <div className={styles.grid}>
-          <div className={styles.gridItem}>
-            <img
-              src="/mmexport1722249005821.jpg"
-              alt="Russia’s bloody summer offensive is hurting Ukraine"
-            />
-            <p className={styles.caption}>Pushing hard</p>
-            <p className={styles.title}>
-              Russia’s bloody summer offensive is hurting Ukraine
-            </p>
-            <p className={styles.subtitle}>
-              Kremlin troops are making gains in the Donbas region
-            </p>
-          </div>
-          <div className={styles.gridItem}>
-            <img
-              src="/mmexport1722249005821.jpg"
-              alt="How much of a difference will Ukraine’s new F-16s make?"
-            />
-            <p className={styles.caption}>Late arrival</p>
-            <p className={styles.title}>
-              How much of a difference will Ukraine’s new F-16s make?
-            </p>
-            <p className={styles.subtitle}>
-              Too few to beat Russia’s air force, but a strong symbolic start
-            </p>
-          </div>
-          <div className={styles.gridItem}>
-            <img
-              src="/mmexport1722249005821.jpg"
-              alt="Some Germans think the hostage exchange with Russia was a dirty deal"
-            />
-            <p className={styles.caption}>The grubby price of freedom</p>
-            <p className={styles.title}>
-              Some Germans think the hostage exchange with Russia was a dirty
-              deal
-            </p>
-            <p className={styles.subtitle}>
-              But preserving good relations with America was more important
-            </p>
-          </div>
-        </div>
-        <div className={styles.rowSeparator}></div>
-        <div className={styles.grid}>
-          <div className={styles.gridItem}>
-            <img
-              src="/mmexport1722249005821.jpg"
-              alt="New sanctions impact on European economy"
-            />
-            <p className={styles.caption}>Economic impact</p>
-            <p className={styles.title}>
-              New sanctions impact on European economy
-            </p>
-            <p className={styles.subtitle}>
-              How the latest sanctions are affecting businesses in Europe
-            </p>
-          </div>
-          <div className={styles.gridItem}>
-            <img
-              src="/mmexport1722249005821.jpg"
-              alt="Climate change and its effects in Europe"
-            />
-            <p className={styles.caption}>Climate crisis</p>
-            <p className={styles.title}>
-              Climate change and its effects in Europe
-            </p>
-            <p className={styles.subtitle}>
-              The ongoing challenges and solutions being proposed
-            </p>
-          </div>
-          <div className={styles.gridItem}>
-            <img
-              src="/mmexport1722249005821.jpg"
-              alt="Tech innovations in European startups"
-            />
-            <p className={styles.caption}>Innovation</p>
-            <p className={styles.title}>
-              Tech innovations in European startups
-            </p>
-            <p className={styles.subtitle}>
-              The latest trends and breakthroughs in the tech scene
-            </p>
-          </div>
-        </div>
-        <div className={styles.rowSeparator}></div>
-        <div className={styles.grid}>
-          <div className={styles.gridItem}>
-            <img
-              src="/mmexport1722249005821.jpg"
-              alt="European sports highlights of the week"
-            />
-            <p className={styles.caption}>Sports</p>
-            <p className={styles.title}>
-              European sports highlights of the week
-            </p>
-            <p className={styles.subtitle}>
-              A roundup of the most exciting sports events
-            </p>
-          </div>
-          <div className={styles.gridItem}>
-            <img
-              src="/mmexport1722249005821.jpg"
-              alt="Cultural festivals happening in Europe"
-            />
-            <p className={styles.caption}>Culture</p>
-            <p className={styles.title}>
-              Cultural festivals happening in Europe
-            </p>
-            <p className={styles.subtitle}>
-              Explore the vibrant cultural events across the continent
-            </p>
-          </div>
-          <div className={styles.gridItem}>
-            <img
-              src="/mmexport1722249005821.jpg"
-              alt="Political developments in the EU"
-            />
-            <p className={styles.caption}>Politics</p>
-            <p className={styles.title}>Political developments in the EU</p>
-            <p className={styles.subtitle}>
-              Recent changes and their implications for the future
-            </p>
-          </div>
-        </div>
+        {articles &&
+          articles.map((article, index) => {
+            if (index % 3 === 0) {
+              return (
+                <React.Fragment key={index}>
+                  <div className={styles.grid}>
+                    {articles.slice(index, index + 3).map((subArticle) => (
+                      <Link
+                        href={`/articles/${subArticle._id}`}
+                        target="_blank"
+                        key={subArticle._id}
+                        className={`${styles.gridItem} no-underline`}
+                      >
+                        <img
+                          src={subArticle.imgPath}
+                          alt={subArticle.title}
+                          className="w-full h-[14rem] object-cover"
+                        />
+                        <p className={styles.caption}>{subArticle.title}</p>
+                        <p className={styles.title}>{subArticle.subTitle}</p>
+                        <p className={styles.subtitle}>{subArticle.summary}</p>
+                      </Link>
+                    ))}
+                  </div>
+                  {index + 3 < articles.length && (
+                    <div className={styles.separator}></div>
+                  )}
+                </React.Fragment>
+              );
+            }
+            return null;
+          })}
       </div>
       <Footer />
     </div>
