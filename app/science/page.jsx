@@ -32,7 +32,11 @@ const Science = () => {
         <h1 className={styles.category}>Science</h1>
         <div className={styles.separator}></div>
         <div className={styles.grid}>
-          <a className={styles.gridItem} href = {"../articles/66b4eabf16a673dc32e930c9"} style = {{display:"block", textDecoration:"none"}}>
+          <a
+            className={styles.gridItem}
+            href={"../articles/66b4eabf16a673dc32e930c9"}
+            style={{ display: "block", textDecoration: "none" }}
+          >
             <img
               src="/mmexport1722249005821.jpg"
               alt="Russia’s bloody summer offensive is hurting Ukraine"

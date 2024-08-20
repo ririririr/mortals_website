@@ -136,7 +136,7 @@ const SearchPage = () => {
         </div>
         {/* Additional results can be added here */}
       </div>
-      <Footer/>
+      <Footer />
     </div>
   );
 };

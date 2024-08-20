@@ -1,6 +1,6 @@
 "use client";
 import axios from "axios";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Document, Page as PDFPage, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -19,6 +19,7 @@ const Page = ({ params: { id } }) => {
   const [error, setError] = useState(null);
   const [numPages, setNumPages] = useState(null);
   const [pageNumber, setPageNumber] = useState(1);
+  const containerRef = useRef(null);
 
   useEffect(() => {
     const fetchArticle = async () => {
@@ -40,10 +41,17 @@ const Page = ({ params: { id } }) => {
     setPageNumber(1);
   };
 
-  const goToPrevPage = () =>
-    setPageNumber((prevPageNumber) => Math.max(prevPageNumber - 1, 1));
-  const goToNextPage = () =>
-    setPageNumber((prevPageNumber) => Math.min(prevPageNumber + 1, numPages));
+  const handleScroll = () => {
+    if (containerRef.current) {
+      const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
+      if (
+        scrollTop + clientHeight >= scrollHeight - 10 &&
+        pageNumber < numPages
+      ) {
+        setPageNumber((prevPageNumber) => prevPageNumber + 1);
+      }
+    }
+  };
 
   return state ? (
     error ? (
@@ -54,25 +62,20 @@ const Page = ({ params: { id } }) => {
         <h1>{article.title}</h1>
         <h2>{article.subTitle}</h2>
         <p>{article.summary}</p>
-        <div>
+        <div
+          ref={containerRef}
+          onScroll={handleScroll}
+          style={{ height: "80vh", overflowY: "auto" }}
+        >
           <Document
             file={article.pdfPath}
             onLoadSuccess={onDocumentLoadSuccess}
             onLoadError={(error) => setError("Failed to load PDF file")}
           >
-            <PDFPage pageNumber={pageNumber} />
+            {Array.from(new Array(pageNumber), (el, index) => (
+              <PDFPage key={`page_${index + 1}`} pageNumber={index + 1} />
+            ))}
           </Document>
-          <div>
-            <button onClick={goToPrevPage} disabled={pageNumber <= 1}>
-              Previous
-            </button>
-            <button onClick={goToNextPage} disabled={pageNumber >= numPages}>
-              Next
-            </button>
-          </div>
-          <p>
-            Page {pageNumber} of {numPages}
-          </p>
         </div>
         <Footer />
       </div>
