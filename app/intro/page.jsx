@@ -179,10 +179,10 @@ const Homepage = () => {
 
                   <h4>
                     <span style={{ fontFamily: "quoteFont" }}>
-                      "The silence, a weight most intangible but heavy,
+                      &quot;The silence, a weight most intangible but heavy,
                       permeates the forest, its trees dead and barren and the
                       ground thick with mud as incorporeal shadows sway and
-                      merge with the ghastly trees."
+                      merge with the ghastly trees.&quot;
                     </span>
                   </h4>
                   <h3 style={{ textAlign: "right", fontFamily: "quoteFont" }}>
@@ -222,7 +222,7 @@ const Homepage = () => {
 
                   <h4>
                     <span style={{ fontFamily: "quoteFont" }}>
-                      "Bam - the sound of conviction, or freedom."
+                      &quot;Bam - the sound of conviction, or freedom.&quot;
                     </span>
                   </h4>
                   <h3 style={{ textAlign: "right", fontFamily: "quoteFont" }}>
@@ -262,8 +262,8 @@ const Homepage = () => {
 
                   <h4>
                     <span style={{ fontFamily: "quoteFont" }}>
-                      "Tourists simplify nations to iconic symbols due to modern
-                      constraints."{" "}
+                      &quot;Tourists simplify nations to iconic symbols due to
+                      modern constraints.&quot;{" "}
                     </span>
                   </h4>
                   <h3 style={{ textAlign: "right", fontFamily: "quoteFont" }}>

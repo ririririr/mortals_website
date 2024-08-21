@@ -23,13 +23,14 @@ const Footer = () => {
           <h3>Submission</h3>
           <h6>Your work will be revised before submission.</h6>
           <h6>Notifications will be sent via email</h6>
-          <button
+          <Link
+            href="/upload"
             type="button"
             className="btn btn-primary"
             style={{ marginTop: "20px" }}
           >
             Submit your article here!
-          </button>
+          </Link>
         </div>
         <div style={{ flex: 2, width: "30%", paddingRight: "5%" }}>
           <h3>Contact Us</h3>
@@ -58,9 +59,9 @@ const Footer = () => {
             paddingLeft: "50px",
           }}
         >
-          <button type="button" className="btn btn-light">
+          <Link href="/login" type="button" className="btn btn-light">
             Editors Login
-          </button>
+          </Link>
         </div>
       </div>
       <hr />

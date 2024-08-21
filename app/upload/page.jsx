@@ -1,7 +1,10 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import axios from "axios";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import "bootstrap/dist/css/bootstrap.min.css";
 
 const Upload = () => {
   const [file, setFile] = useState(null);
@@ -10,17 +13,23 @@ const Upload = () => {
   const [summary, setSummary] = useState("");
   const [category, setCategory] = useState("science");
   const [img, setImg] = useState(null);
+  const { status: status } = useSession();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.push("/");
+    }
+  }, [status, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // 检查文件是否存在
     if (!file) {
       alert("Please select a file.");
       return;
     }
 
-    // 检查文件类型是否为 PDF
     if (file.type !== "application/pdf") {
       alert("Please upload a PDF file.");
       return;
@@ -37,7 +46,6 @@ const Upload = () => {
       return;
     }
 
-    // 检查其他表单字段是否已填写
     if (!title || !subTitle || !summary || !category) {
       alert("Please fill in all the fields.");
       return;
@@ -64,8 +72,8 @@ const Upload = () => {
         setTitle("");
         setSubTitle("");
         setSummary("");
-        setCategory("");
-        setImg("");
+        setCategory("science");
+        setImg(null);
       } else {
         alert("Failed to upload article");
       }
@@ -73,58 +81,113 @@ const Upload = () => {
       alert("An error occurred while uploading the article.");
     }
   };
-  return (
-    <div>
-      <form onSubmit={handleSubmit}>
-        <label for="pdf">Pdf:</label>
-        <input
-          type="file"
-          name="pdf"
-          onChange={(e) => {
-            setFile(e.target.files[0]);
-          }}
-        />
-        <input
-          type="text"
-          placeholder="Title"
-          onChange={(e) => {
-            setTitle(e.target.value);
-          }}
-        />
-        <input
-          type="text"
-          placeholder="Sub Title"
-          onChange={(e) => {
-            setSubTitle(e.target.value);
-          }}
-        />
-        <input
-          type="text"
-          placeholder="Summary"
-          onChange={(e) => {
-            setSummary(e.target.value);
-          }}
-        />
-        <select
-          value={category}
-          onChange={(e) => {
-            setCategory(e.target.value);
-          }}
-        >
-          <option value="science">Science</option>
-          <option value="socialScience">Social Science</option>
-          <option value="humanities">Humanities</option>
-        </select>
-        <label for="img">Image:</label>
-        <input
-          type="file"
-          name="img"
-          onChange={(e) => {
-            setImg(e.target.files[0]);
-          }}
-        />
-        <button type="submit">Submit</button>
-      </form>
+
+  if (status === "loading") {
+    return (
+      <div className="d-flex justify-content-center align-items-center vh-100">
+        <div className="spinner-border" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
+
+  return status === "authenticated" ? (
+    <div className="container mt-5">
+      <div className="row justify-content-center">
+        <div className="col-md-8">
+          <div className="card">
+            <div className="card-header">
+              <h3 className="card-title">Upload Article</h3>
+            </div>
+            <div className="card-body">
+              <form onSubmit={handleSubmit}>
+                <div className="mb-3">
+                  <label htmlFor="pdf" className="form-label">
+                    PDF:
+                  </label>
+                  <input
+                    type="file"
+                    className="form-control"
+                    name="pdf"
+                    onChange={(e) => {
+                      setFile(e.target.files[0]);
+                    }}
+                  />
+                </div>
+                <div className="mb-3">
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Title"
+                    value={title}
+                    onChange={(e) => {
+                      setTitle(e.target.value);
+                    }}
+                  />
+                </div>
+                <div className="mb-3">
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Sub Title"
+                    value={subTitle}
+                    onChange={(e) => {
+                      setSubTitle(e.target.value);
+                    }}
+                  />
+                </div>
+                <div className="mb-3">
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Summary"
+                    value={summary}
+                    onChange={(e) => {
+                      setSummary(e.target.value);
+                    }}
+                  />
+                </div>
+                <div className="mb-3">
+                  <select
+                    className="form-select"
+                    value={category}
+                    onChange={(e) => {
+                      setCategory(e.target.value);
+                    }}
+                  >
+                    <option value="science">Science</option>
+                    <option value="socialScience">Social Science</option>
+                    <option value="humanities">Humanities</option>
+                  </select>
+                </div>
+                <div className="mb-3">
+                  <label htmlFor="img" className="form-label">
+                    Image:
+                  </label>
+                  <input
+                    type="file"
+                    className="form-control"
+                    name="img"
+                    onChange={(e) => {
+                      setImg(e.target.files[0]);
+                    }}
+                  />
+                </div>
+                <button type="submit" className="btn btn-primary w-100">
+                  Submit
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div className="d-flex justify-content-center align-items-center vh-100">
+      <div className="spinner-border" role="status">
+        <span className="visually-hidden">Loading...</span>
+      </div>
     </div>
   );
 };
