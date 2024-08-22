@@ -1,14 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import React from "react";
-import Navbar from "../navbar/page";
+import React, { useState, useEffect, useRef, Suspense } from "react";
+import Navbar from "../(components)/Navbar";
 import styles from "./page.module.css";
-import { useState, useEffect } from "react";
 import axios from "axios";
 import { useSearchParams } from "next/navigation";
-import { useRef } from "react";
 import search from "@/functions/search";
-import Footer from "../footer/page";
+import Footer from "../(components)/Footer";
 import Link from "next/link";
 
 const SearchPage = () => {
@@ -16,55 +14,53 @@ const SearchPage = () => {
   const [searchResults, setSearchResults] = useState([]);
   const [searchInput, setSearchInput] = useState("");
   const [isFetchComplete, setIsFetchComplete] = useState(false);
+  const [isSearchComplete, setIsSearchComplete] = useState(false);
   const formRef = useRef();
   const searchParams = useSearchParams();
   const pattern = searchParams.get("pattern");
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get("/api/fetchdata?reqstats=all");
-        if (!response.data.results || response.data.results.length === 0) {
-          console.log("No articles found");
-          setArticles([]);
-        } else {
-          setArticles(response.data.results);
-        }
-      } catch (error) {
-        if (error.response && error.response.status === 404) {
-          console.log("No articles found", error);
-        } else {
-          console.error("Error fetching data", error);
-        }
-        setArticles([]);
-      } finally {
-        setIsFetchComplete(true);
-      }
-    };
-
-    fetchData();
-  }, []);
-
-  const handleSearch = () => {
-    searchAction(searchInput);
-  };
-
-  useEffect(() => {
-    if (isFetchComplete && pattern) {
-      setSearchInput(pattern);
-      if (searchInput === pattern) {
-        console.log(searchInput);
-        formRef.current.dispatchEvent(
-          new Event("submit", { cancelable: true, bubbles: true }),
-        );
-      }
+  const fetchData = async () => {
+    try {
+      const response = await axios.get("/api/fetchdata?reqstats=all");
+      setArticles(response.data.results || []);
+    } catch (error) {
+      console.error("Error fetching data", error);
+      setArticles([]);
+    } finally {
+      setIsFetchComplete(true);
     }
-  }, [isFetchComplete, pattern, searchInput]);
+  };
 
   const searchAction = (pattern) => {
     const results = search(articles, pattern);
     setSearchResults(results);
     console.log(results);
+  };
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      fetchData();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isFetchComplete && pattern && !isSearchComplete) {
+      setSearchInput(pattern);
+    }
+  }, [isFetchComplete, pattern, isSearchComplete]);
+
+  useEffect(() => {
+    if (searchInput === pattern && !isSearchComplete) {
+      formRef.current.dispatchEvent(
+        new Event("submit", { cancelable: true, bubbles: true }),
+      );
+      setIsSearchComplete(true);
+    }
+  }, [searchInput, pattern, isSearchComplete]);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    searchAction(searchInput);
   };
 
   const timeAgo = (uploadTime) => {
@@ -110,15 +106,8 @@ const SearchPage = () => {
 
   return (
     <div className={styles.page}>
-      <Navbar /> {/* Navbar Component */}
-      <form
-        ref={formRef}
-        className={styles.searchBar}
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleSearch(searchInput);
-        }}
-      >
+      <Navbar />
+      <form ref={formRef} className={styles.searchBar} onSubmit={handleSearch}>
         <input
           type="text"
           placeholder="Search..."
@@ -156,4 +145,10 @@ const SearchPage = () => {
   );
 };
 
-export default SearchPage;
+const SearchPageWrapper = () => (
+  <Suspense fallback={<div>Loading...</div>}>
+    <SearchPage />
+  </Suspense>
+);
+
+export default SearchPageWrapper;

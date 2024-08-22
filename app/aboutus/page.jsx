@@ -1,4 +1,4 @@
-import Navbar from "../navbar/page";
+import Navbar from "../(components)/Navbar";
 import Image from "next/image";
 import styles from "./page.module.css";
 

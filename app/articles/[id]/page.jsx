@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { Document, Page as PDFPage, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
-import Navbar from "../../navbar/page";
-import Footer from "../../footer/page";
+import Navbar from "@/app/(components)/Navbar";
+import Footer from "@/app/(components)/Footer";
 import { Container, Row, Col, Spinner, Alert } from "react-bootstrap";
 
 // 设置 PDF.js 的 workerSrc

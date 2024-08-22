@@ -52,7 +52,7 @@ const Navbar = () => {
             <a href="/science">Science</a>
           </li>
           <li>
-            <a href="#">Art</a>
+            <a href="/art">Art</a>
           </li>
           <div className={styles.separator}></div>
           <form className="d-flex" role="search" onSubmit={handleSearch}>

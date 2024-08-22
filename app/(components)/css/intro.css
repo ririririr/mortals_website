@@ -7,21 +7,21 @@ blockquote {
 }
 @font-face {
   font-family: "quoteFont";
-  src: url("../../fonts/QuoteFont.ttf");
+  src: url("../fonts/QuoteFont.ttf");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "featuredfont";
-  src: url("../../fonts/featuredFont.ttf");
+  src: url("../fonts/featuredFont.ttf");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "titleFont";
-  src: url("../../fonts/Freshman.TTF");
+  src: url("../fonts/Freshman.ttf");
 }
 .bubble {
   width: 500px;
@@ -51,7 +51,7 @@ i {
 }
 .button:hover > i {
   display: inline-block;
-  rotate: 360deg;
+  transform: rotate(360deg);
 }
 #logo {
   width: 190px;
